@@ -2,7 +2,7 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:bot_toast/bot_toast.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shiori/shiori.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -701,7 +701,9 @@ class _AnimeStreamPageState extends riv.ConsumerState<AnimeStreamPage>
     } catch (_) {}
     if (isDesktop) {
       if (_firstTime) {
-        final globalFullscreen = ref.read(fullScreenPlayerStateProvider);
+        final globalFullscreen =
+            ref.read(fullScreenPlayerStateProvider) &&
+            mayEnterFullScreenOnItsOwn;
         // Delay fullscreen until after the first frame so the window is ready.
         WidgetsBinding.instance.addPostFrameCallback((_) {
           setFullScreen(value: globalFullscreen);

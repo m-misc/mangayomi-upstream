@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mangayomi/models/manga.dart';
 import 'package:mangayomi/models/settings.dart';
@@ -95,7 +95,8 @@ class LibraryListViewWidget extends StatelessWidget {
                         EntryBadgeChip(label: entry.lang!.toUpperCase()),
                     ],
                   ),
-                  if (continueReaderBtn) ContinueReaderButton(entry: entry),
+                  if (continueReaderBtn)
+                    ContinueReaderButton(entry: entry, settings: settings),
                 ],
               ),
             );

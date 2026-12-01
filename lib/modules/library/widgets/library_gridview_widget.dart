@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mangayomi/models/settings.dart';
 import 'package:mangayomi/modules/library/providers/library_state_provider.dart';
@@ -126,7 +126,10 @@ class _LibraryGridViewWidgetState extends State<LibraryGridViewWidget> {
                         PositionedDirectional(
                           bottom: ShioriSpace.s8,
                           end: ShioriSpace.s8,
-                          child: ContinueReaderButton(entry: entry),
+                          child: ContinueReaderButton(
+                            entry: entry,
+                            settings: widget.settings,
+                          ),
                         ),
 
                       // ── Bottom-left: Source ──

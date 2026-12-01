@@ -1,12 +1,13 @@
 import 'dart:convert';
 
 import 'package:flex_color_scheme/flex_color_scheme.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:mangayomi/l10n/generated/app_localizations.dart';
+import 'package:mangayomi/l10n/l10n_delegates.dart';
 import 'package:mangayomi/models/manga.dart';
 import 'package:mangayomi/modules/browse/discover/discover_screen.dart';
 import 'package:mangayomi/modules/main_view/providers/tv_mode_provider.dart';
@@ -71,7 +72,7 @@ void main() {
                   blendLevel: 10,
                   density: ShioriDensity.phone,
                 ),
-                localizationsDelegates: AppLocalizations.localizationsDelegates,
+                localizationsDelegates: appLocalizationsDelegates,
                 supportedLocales: AppLocalizations.supportedLocales,
                 home: const DiscoverRoute(initialType: ItemType.anime),
               ),

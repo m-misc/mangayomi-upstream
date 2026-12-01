@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mangayomi/l10n/generated/app_localizations.dart';
 import 'package:mangayomi/models/manga.dart';
@@ -179,7 +179,7 @@ class _OnboardingScreenState extends ConsumerState<_OnboardingBody>
   /// been asked to keep still.
   /// A single frame rather than [Duration.zero], because the implicit
   /// animations assert on a zero-length controller.
-  Duration get _motion => MediaQuery.disableAnimationsOf(context)
+  Duration get _motion => ShioriMotion.reducedOf(context)
       ? const Duration(milliseconds: 1)
       : const Duration(milliseconds: 260);
 

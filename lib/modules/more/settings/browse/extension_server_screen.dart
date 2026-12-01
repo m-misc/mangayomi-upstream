@@ -2,7 +2,7 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:file_picker/file_picker.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mangayomi/eval/model/m_bridge.dart';
 import 'package:mangayomi/modules/more/settings/browse/extension_server/extension_server_release.dart';
@@ -110,7 +110,8 @@ class _ExtensionServerScreenState extends ConsumerState<ExtensionServerScreen> {
         ),
       ),
       body: ListView(
-        padding: EdgeInsets.only(bottom: ShioriSpace.s24).add(tvPageInsets),
+        padding: EdgeInsets.only(bottom: ShioriSpace.s24)
+            .add(pageInsets(context)),
         children: [
           if (_showExtensionServerSection) ...[
             _intro(
